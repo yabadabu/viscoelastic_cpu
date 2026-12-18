@@ -24,12 +24,17 @@ From a shell in the root of the repository, type:
 
 ## Latests Improvements
 
-- A nice extra 23% improvement thanks to the gpt6.3-astra model!. In the AMD Ryzen 9 9900X, 64K particles with 12Threads are simulated in 1.55ms, while 128K particles in 3.2ms
+- A nice extra 23% improvement thanks to the gpt6.3-astra model and previous experiments!. In the AMD Ryzen 9 9900X, 64K particles with 12Threads are simulated in 1.55ms, while 128K particles in 3.2ms
 the improvement comes from:
     - Remove a condition early exit if( mask_bits == ) return.
     - Removed the redundant self-particle comparison
     - Improvements in the SIMD
     - Improve collision load balancing
+    - Pressure optimizations storing pressure and near_pressure together
+    - Elimination of unnecessary previous-position reordering.
+    - SIMD density accumulation across neighbour blocks.
+    - Full-width neighbour ID stores.
+    - FMA improvements in pressure gathering.
 
 ## Recent Improvements
 

@@ -22,6 +22,15 @@ From a shell in the root of the repository, type:
     $ make RELEASE=1 -j
     $ ./demo_OSX
 
+## Latests Improvements
+
+- A nice extra 23% improvement thanks to the gpt6.3-astra model!. In the AMD Ryzen 9 9900X, 64K particles with 12Threads are simulated in 1.55ms, while 128K particles in 3.2ms
+the improvement comes from:
+    - Remove a condition early exit if( mask_bits == ) return.
+    - Removed the redundant self-particle comparison
+    - Improvements in the SIMD
+    - Improve collision load balancing
+
 ## Recent Improvements
 
 - Replaced the original scheduler with a persistent phase dispatcher as described in the Thread Pool section. Workers stay active throughout the simulation update and sleep during rendering. That reduced a lot the time to start parallel jobs.

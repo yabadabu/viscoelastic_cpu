@@ -1,6 +1,6 @@
 # Introduction
 
-This document describes the approach I have taken to perform a particle simulation in 3D using only the CPU's. The process allows to update 32K particles with collisions using 12 CPU's in less than 3ms per update. Today it's more common to perform these type of simulations using the GPU, but I wanted to explore first the use of the CPU's.
+This document describes the approach I have taken to perform a particle simulation in 3D using only the CPU's. The process allows to update 128K particles with collisions using 12 CPU's in 3.2ms per update. Today it's more common to perform these type of simulations using the GPU, but I wanted to explore first the use of the CPU's.
 
 [![Watch the video](results/sim00.png)](https://www.youtube.com/watch?v=duHcCjZ-u30)
 The sample code focus on the simulation and uses a small C++ framework with DirectX 11 to draw a small sprite on each particle position. 
@@ -24,8 +24,7 @@ From a shell in the root of the repository, type:
 
 ## Latests Improvements
 
-- A nice extra 23% improvement thanks to the gpt6.3-astra model and previous experiments!. In the AMD Ryzen 9 9900X, 64K particles with 12Threads are simulated in 1.55ms, while 128K particles in 3.2ms
-the improvement comes from:
+- A nice extra 23% improvement thanks to the gpt6.3-astra model and previous experiments!. In the AMD Ryzen 9 9900X, 64K particles with 12Threads are simulated in 1.55ms, while 128K particles in 3.2ms. The improvement comes from:
     - Remove a condition early exit if( mask_bits == ) return.
     - Removed the redundant self-particle comparison
     - Improvements in the SIMD
